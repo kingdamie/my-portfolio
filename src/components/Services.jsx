@@ -62,29 +62,31 @@ const services = [
 
 const Services = () => {
 	return (
-		<>
-			<h2 className="my-8 text-[38px] text-brand font-bold">My Services</h2>
-			<p className="my-2 mb-4">Your Vision, Coded to Perfection</p>
-			<div className="flex flex-wrap justify-center gap-8">
+		<div className="page">
+			<h2 className="text-[38px] font-bold leading-tight text-brand">My Services</h2>
+			<p className="mt-3 mb-12 max-w-[48ch] text-[17px] leading-relaxed text-stone-600">
+				What I can take on for your team, from the interface to the API behind it.
+			</p>
+			<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
 				{services.map((service, index) => (
 					<div
 						key={index}
-						className="group bg-white p-6 rounded-[10px] shadow-md w-[300px] cursor-pointer transition-all duration-[400ms] hover:-translate-y-0.5 hover:bg-brand-light"
+						className="group bg-white p-6 rounded-[10px] shadow-md w-full cursor-pointer transition-all duration-[400ms] hover:-translate-y-0.5 hover:bg-brand-light"
 					>
-						<div className="text-[2rem] text-brand-light mb-4 transition-colors duration-[400ms] group-hover:text-white">
+						<div className="flex text-[2rem] text-brand-light mb-4 transition-colors duration-[400ms] group-hover:text-white">
 							{service.icon}
 						</div>
-						<h3 className="leading-[1.3] text-[13px] font-medium tracking-[3px] uppercase text-black">
+						<h3 className="flex min-h-[2.6em] items-center leading-[1.3] text-[13px] font-medium tracking-[3px] uppercase text-black">
 							{service.title}
 						</h3>
-						<hr className="my-4 mx-auto bg-brand border-none h-[2px] w-[15%] transition-colors duration-[400ms] group-hover:bg-white" />
+						<hr className="my-4 bg-brand border-none h-[2px] w-[15%] transition-colors duration-[400ms] group-hover:bg-white" />
 						<p className="text-black/70 group-hover:text-white/90">
 							{service.description}
 						</p>
 					</div>
 				))}
 			</div>
-		</>
+		</div>
 	);
 };
 

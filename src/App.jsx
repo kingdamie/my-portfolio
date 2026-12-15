@@ -42,11 +42,7 @@ function App() {
 			</section>
 
 			{/* About */}
-			<section
-				id="about"
-				className="flex items-start gap-4"
-				data-aos="zoom-in"
-			>
+			<section id="about" className="py-24 md:py-32">
 				<About />
 			</section>
 
@@ -58,7 +54,7 @@ function App() {
 			{/* Services */}
 			<section
 				id="services"
-				className="text-center py-32 md:py-64 px-8"
+				className="py-24 md:py-32"
 			>
 				<Services />
 			</section>
@@ -66,8 +62,7 @@ function App() {
 			{/* Projects */}
 			<section
 				id="projects"
-				className="pt-16 pb-8"
-				data-aos="zoom-in-up"
+				className="py-24 md:py-32"
 			>
 				<Project />
 			</section>
@@ -75,9 +70,7 @@ function App() {
 			{/* Contact */}
 			<section
 				id="contact"
-				className="py-20 px-8 text-center"
-				data-aos="zoom-in-up"
-				data-aos-duration="1000"
+				className="py-24 md:py-32"
 			>
 				<Contact />
 			</section>

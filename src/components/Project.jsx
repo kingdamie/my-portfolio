@@ -1,281 +1,336 @@
-import React, { useEffect } from "react";
+import { useState } from "react";
 import PropTypes from "prop-types";
-// translator
-import translatorShowcase from "../assets/translator/showcase.png";
-import translatorWorking from "../assets/translator/working.png";
-//theme
-import theme from "../assets/multi/theme.png";
-import theme1 from "../assets/multi/theme2.png";
-import theme2 from "../assets/multi/theme3.png";
-// space
-import space from "../assets/space/Screenshot (431).png";
-import space1 from "../assets/space/Screenshot (432).png";
-import space2 from "../assets/space/Screenshot (433).png";
-import space3 from "../assets/space/Screenshot (434).png";
-import space0 from "../assets/space/Screenshot (436).png";
-// weather
-import weather from "../assets/weather/Screenshot (438).png";
-import weather1 from "../assets/weather/Screenshot (439).png";
-// hesapro
-import hesapro from "../assets/hesapro/Screenshot (417).png";
-import hesapro1 from "../assets/hesapro/Screenshot (421).png";
-import hesapro2 from "../assets/hesapro/Screenshot (422).png";
-import hesapro3 from "../assets/hesapro/Screenshot (423).png";
-import hesapro4 from "../assets/hesapro/Screenshot (424).png";
-//worldremit
-import fintech from "../assets/worldremit/Screenshot (441).png";
-import fintech1 from "../assets/worldremit/Screenshot (443).png";
-import fintech2 from "../assets/worldremit/Screenshot (444).png";
-import fintech3 from "../assets/worldremit/Screenshot (445).png";
-import fintech4 from "../assets/worldremit/Screenshot (446).png";
+import { FaGithub, FaArrowRight } from "react-icons/fa";
+import conzoHome from "../assets/conzo/conzo-home.jpg";
+import eskedigoHome from "../assets/eskedigo/eskedigo-home.jpg";
+import sahHome from "../assets/southern-atlantic/sah-home.jpg";
+import complierHome from "../assets/complier/complier-home.jpg";
+import hesaproHome from "../assets/hesapro/hesapro-home.jpg";
 
-// Modal Component
-const Modal = ({ isOpen, onClose, project }) => {
-	useEffect(() => {
-		if (isOpen) {
-			document.body.style.overflow = "hidden";
-		} else {
-			document.body.style.overflow = "auto";
-		}
-		return () => {
-			document.body.style.overflow = "auto";
-		};
-	}, [isOpen]);
+/* ---------- Content ----------
+   Each project sits on a panel in its own product's brand colour,
+   so the work, not the portfolio, sets the tone of each row. */
 
-	if (!isOpen) return null;
+const projects = [
+	{
+		name: "Conzo Africa",
+		kind: "Crypto and gift-card trading platform",
+		role: "Frontend developer, contract",
+		period: "2026",
+		type: "web",
+		platform: "Web",
+		headline: "Built the admin dashboard that runs 3,000+ users and their trades",
+		points: [
+			"Search, filters and role-based access across users, trades and wallet transactions",
+			"19 public pages in Next.js, including 11 SEO landing pages for Nigerian crypto and gift-card searches",
+			"3 transactional email templates that render across major email clients",
+		],
+		stack: ["Next.js", "REST APIs", "HTML email"],
+		link: { href: "https://www.conzo.africa", label: "Visit conzo.africa" },
+		image: { src: conzoHome, alt: "Conzo home page for USD accounts, crypto, gift cards and bill payments" },
+		panel: "#4a9e9c",
+	},
+	{
+		name: "Eskedigo",
+		kind: "Shopping and reservations app",
+		role: "Mobile developer, contract",
+		period: "2026",
+		type: "mobile",
+		platform: "iOS and Android",
+		headline: "Put 5 reservation categories into one booking flow",
+		points: [
+			"React Native booking flow on the backend reservation API",
+			"QR Scan & Pay and in-app payment screens",
+			"Unblocked iOS dev builds in half a day by fixing native build and asset-bundling errors",
+		],
+		stack: ["React Native", "Expo", "TypeScript"],
+		link: { href: "https://eskedigo.com", label: "Visit eskedigo.com" },
+		image: {
+			src: eskedigoHome,
+			alt: "Eskedigo app home screen with store categories and partner supermarkets",
+			phone: true,
+		},
+		panel: "#fcd3a8",
+	},
+	{
+		name: "Southern Atlantic Hotels & Apartments",
+		kind: "Hotel booking platform",
+		role: "Software developer, contract",
+		period: "2025",
+		type: "web",
+		platform: "Web",
+		headline: "Took a hotel booking platform from contract start to live in 3 months",
+		points: [
+			"Designed the UI and built it in Next.js",
+			"Live room availability, with bookings connected to payments and third-party services through REST APIs",
+		],
+		stack: ["Next.js", "REST APIs", "Payments"],
+		link: { href: "https://southern-atlantic-hotel.vercel.app/home", label: "Visit the hotel site" },
+		image: { src: sahHome, alt: "Southern Atlantic Hotels home page with a room booking bar" },
+		panel: "#7a1d14",
+	},
+	{
+		name: "Complier",
+		kind: "Compliance platform for Nigerian businesses",
+		role: "Frontend developer, contract",
+		period: "2025 to 2026",
+		type: "web",
+		platform: "Web",
+		headline: "Built the compliance-tracking, document and workflow screens",
+		points: ["Built in Next.js with WebSockets", "One of a 2-person frontend team"],
+		stack: ["Next.js", "WebSockets"],
+		link: { href: "https://regfy-frontend.vercel.app/", label: "Visit Complier" },
+		image: { src: complierHome, alt: "Complier home page with a compliance dashboard preview" },
+		panel: "#d9e1fb",
+	},
+	{
+		name: "Hesapro",
+		kind: "Gaming-account marketplace, for Bridge Technology Development",
+		role: "Web developer, contract",
+		period: "2024",
+		type: "web",
+		platform: "Web",
+		headline: "Built the marketplace frontend for 3 game catalogues",
+		points: ["Fortnite, Valorant and Steam listings with paginated REST data", "Sign-in for buyers"],
+		stack: ["React", "REST APIs"],
+		link: { href: "https://hesapro-project.vercel.app/", label: "View live demo" },
+		image: { src: hesaproHome, alt: "Hesapro home page showing game catalogues", focus: "center top" },
+		panel: "#4c2a8a",
+	},
+];
 
-	const renderImages = () => {
-		if (!project.images || project.images.length === 0) return null;
-		if (project.images.length === 1) {
-			return (
-				<div className="flex items-center justify-center">
-					<img src={project.images[0]} alt={project.name} className="w-1/2" />
-				</div>
-			);
-		}
-		if (project.images.length === 2) {
-			return (
-				<div className="grid grid-cols-2 gap-2.5">
-					<img src={project.images[0]} alt={project.name} className="w-full rounded-lg" />
-					<img src={project.images[1]} alt={project.name} className="w-full rounded-lg" />
-				</div>
-			);
-		}
-		// 3 and 4 images: 2-column grid
-		return (
-			<div className="grid grid-cols-2 gap-2.5 justify-center items-center max-sm:grid-cols-1">
-				{project.images.map((img, i) => (
-					<img key={i} src={img} alt={project.name} className="w-full rounded-lg" />
+const backendProjects = [
+	{
+		name: "Token-authenticated REST API",
+		description: "Django REST Framework API with per-user data, pagination and generic views.",
+		stack: "Django REST Framework",
+	},
+	{
+		name: "Product management API",
+		description: "Django and DRF API with image uploads and a templated admin front end.",
+		stack: "Django, DRF",
+	},
+	{
+		name: "Rate limiter and design patterns",
+		description: "A rate limiter in Python, plus 7 design patterns implemented with and without the pattern.",
+		stack: "Python",
+	},
+];
+
+const FILTERS = [
+	{ id: "all", label: "All" },
+	{ id: "web", label: "Web" },
+	{ id: "mobile", label: "Mobile" },
+	{ id: "backend", label: "Backend" },
+];
+
+const countFor = (id) => {
+	if (id === "all") return projects.length + backendProjects.length;
+	if (id === "backend") return backendProjects.length;
+	return projects.filter((p) => p.type === id).length;
+};
+
+/* ---------- Pieces ---------- */
+
+const focusRing =
+	"focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand";
+
+const projectShape = PropTypes.shape({
+	name: PropTypes.string.isRequired,
+	kind: PropTypes.string.isRequired,
+	role: PropTypes.string.isRequired,
+	period: PropTypes.string.isRequired,
+	platform: PropTypes.string.isRequired,
+	headline: PropTypes.string.isRequired,
+	points: PropTypes.arrayOf(PropTypes.string).isRequired,
+	stack: PropTypes.arrayOf(PropTypes.string).isRequired,
+	link: PropTypes.shape({ href: PropTypes.string, label: PropTypes.string }).isRequired,
+	image: PropTypes.shape({
+		src: PropTypes.string,
+		alt: PropTypes.string,
+		phone: PropTypes.bool,
+		focus: PropTypes.string,
+	})
+		.isRequired,
+	panel: PropTypes.string.isRequired,
+});
+
+const Panel = ({ project }) => {
+	const { image, panel, link } = project;
+	return (
+		<a
+			href={link.href}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={`${link.label} (opens in a new tab)`}
+			className={`group relative block aspect-[16/11] overflow-hidden rounded-lg ${focusRing}`}
+			style={{ backgroundColor: panel }}
+		>
+			{image.phone ? (
+				<img
+					src={image.src}
+					alt={image.alt}
+					loading="lazy"
+					className="absolute left-1/2 top-[9%] h-[112%] w-auto max-w-none -translate-x-1/2 rounded-2xl shadow-[0_30px_60px_-24px_rgba(80,30,0,0.55)] transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-2"
+				/>
+			) : (
+				<img
+					src={image.src}
+					alt={image.alt}
+					loading="lazy"
+					style={{ objectPosition: image.focus || "left top" }}
+					className="absolute left-[8%] top-[12%] h-full w-full max-w-none object-cover rounded-tl-md shadow-[0_30px_60px_-24px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-2"
+				/>
+			)}
+		</a>
+	);
+};
+Panel.propTypes = { project: projectShape.isRequired };
+
+const Facts = ({ project }) => (
+	<dl className="mt-8 grid grid-cols-[max-content_1fr] gap-x-8 gap-y-2.5 border-t border-stone-200 pt-6 text-[15px]">
+		<dt className="text-stone-500">Role</dt>
+		<dd className="text-stone-800">{project.role}</dd>
+		<dt className="text-stone-500">Year</dt>
+		<dd className="text-stone-800">{project.period}</dd>
+		<dt className="text-stone-500">Platform</dt>
+		<dd className="text-stone-800">{project.platform}</dd>
+		<dt className="text-stone-500">Built with</dt>
+		<dd className="text-stone-800">{project.stack.join(", ")}</dd>
+	</dl>
+);
+Facts.propTypes = { project: projectShape.isRequired };
+
+const CaseStudy = ({ project }) => (
+	<article className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+		<div className="lg:order-2 lg:col-span-7">
+			<Panel project={project} />
+		</div>
+
+		<div className="lg:order-1 lg:col-span-5 lg:pt-2">
+			<h3 className="text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-stone-900">
+				{project.name}
+			</h3>
+			<p className="mt-2 text-[15px] text-stone-500">{project.kind}</p>
+
+			<p className="mt-6 max-w-[34ch] text-[20px] leading-[1.45] text-stone-800">{project.headline}</p>
+
+			<ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-stone-600">
+				{project.points.map((point) => (
+					<li key={point} className="relative pl-5">
+						<span
+							className="absolute left-0 top-[0.8em] h-px w-2.5 bg-stone-400"
+							aria-hidden="true"
+						/>
+						{point}
+					</li>
 				))}
+			</ul>
+
+			<Facts project={project} />
+
+			<a
+				href={project.link.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				className={`group mt-8 inline-flex items-center gap-2.5 rounded-sm text-[15px] font-semibold text-stone-900 ${focusRing}`}
+			>
+				<span className="border-b-2 border-brand pb-0.5">{project.link.label}</span>
+				<FaArrowRight
+					size={12}
+					aria-hidden="true"
+					className="text-brand transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+				/>
+			</a>
+		</div>
+	</article>
+);
+CaseStudy.propTypes = { project: projectShape.isRequired };
+
+const BackendWork = () => (
+	<div>
+		<div className="flex flex-wrap items-end justify-between gap-4">
+			<div>
+				<h3 className="text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-stone-900">
+					Backend and API work
+				</h3>
+				<p className="mt-2 text-[15px] text-stone-500">APIs and tools in Python and Django.</p>
 			</div>
-		);
-	};
+			<a
+				href="https://github.com/kingdamie"
+				target="_blank"
+				rel="noopener noreferrer"
+				className={`inline-flex items-center gap-2 rounded-sm text-[15px] font-semibold text-stone-900 ${focusRing}`}
+			>
+				<FaGithub aria-hidden="true" />
+				<span className="border-b-2 border-brand pb-0.5">See the code on GitHub</span>
+			</a>
+		</div>
+
+		<ul className="mt-8 border-b border-stone-200">
+			{backendProjects.map((p) => (
+				<li
+					key={p.name}
+					className="grid gap-1 border-t border-stone-200 py-5 md:grid-cols-12 md:gap-8"
+				>
+					<p className="font-semibold text-stone-900 md:col-span-4">{p.name}</p>
+					<p className="text-[15px] leading-relaxed text-stone-600 md:col-span-6">{p.description}</p>
+					<p className="text-[15px] text-stone-500 md:col-span-2 md:text-right">{p.stack}</p>
+				</li>
+			))}
+		</ul>
+	</div>
+);
+
+/* ---------- Section ---------- */
+
+const Project = () => {
+	const [filter, setFilter] = useState("all");
+
+	const visible = filter === "all" ? projects : projects.filter((p) => p.type === filter);
+	const showBackend = filter === "all" || filter === "backend";
 
 	return (
-		<div
-			className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
-			onClick={onClose}
-		>
-			<div
-				className="bg-white p-0 px-5 pb-5 rounded-[5px] w-[70%] max-w-[700px] overflow-y-auto h-[80%] max-sm:w-[90%]"
-				onClick={(e) => e.stopPropagation()}
-			>
-				{/* Heading */}
-				<div className="flex items-center justify-between sticky top-0 bg-white py-2.5 px-2.5">
-					<h2 className="text-brand text-base font-semibold">{project.name}</h2>
-					<button
-						className="border-none bg-accent px-2 py-1 rounded-lg cursor-pointer transition-all duration-[400ms] hover:bg-brand-light hover:text-white"
-						onClick={onClose}
-					>
-						Close
-					</button>
+		<div className="page">
+			<div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-8 pb-12 md:pb-16">
+				<div>
+					<h2 className="text-[38px] font-bold leading-tight text-brand">Selected work</h2>
+					<p className="mt-3 max-w-[48ch] text-[17px] leading-relaxed text-stone-600">
+						Products I&rsquo;ve designed and built for clients from 2024 to 2026, across web, mobile
+						and backend.
+					</p>
 				</div>
 
-				{renderImages()}
+				<div role="group" aria-label="Filter projects" className="flex flex-wrap gap-x-7 gap-y-3">
+					{FILTERS.map((f) => {
+						const active = filter === f.id;
+						return (
+							<button
+								key={f.id}
+								type="button"
+								aria-pressed={active}
+								onClick={() => setFilter(f.id)}
+								className={`cursor-pointer rounded-sm border-b-2 pb-1.5 text-[15px] transition-colors ${focusRing} ${
+									active
+										? "border-brand font-semibold text-stone-900"
+										: "border-transparent text-stone-500 hover:text-stone-900"
+								}`}
+							>
+								{f.label}
+								<span className="ml-1.5 tabular-nums text-stone-400">{countFor(f.id)}</span>
+							</button>
+						);
+					})}
+				</div>
+			</div>
 
-				<p className="text-center text-sm my-4">{project.details}</p>
-				<p>
-					<strong>Languages Used:</strong> {project.language}
-				</p>
-				{project.github && (
-					<p className="my-4">
-						<strong>GitHub:</strong>{" "}
-						<a
-							href={project.github}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="text-brand-light no-underline text-sm"
-						>
-							{project.github}
-						</a>
-					</p>
-				)}
-				{project.live && (
-					<p className="my-4">
-						<strong>Live Site:</strong>{" "}
-						<a
-							href={project.live}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="text-brand-light no-underline text-sm"
-						>
-							{project.live}
-						</a>
-					</p>
-				)}
+			<div className="space-y-28 md:space-y-36">
+				{visible.map((project) => (
+					<CaseStudy key={project.name} project={project} />
+				))}
+				{showBackend && <BackendWork />}
 			</div>
 		</div>
-	);
-};
-
-Modal.propTypes = {
-	isOpen: PropTypes.bool.isRequired,
-	onClose: PropTypes.func.isRequired,
-	project: PropTypes.shape({
-		name: PropTypes.string.isRequired,
-		details: PropTypes.string.isRequired,
-		language: PropTypes.string.isRequired,
-		github: PropTypes.string.isRequired,
-		live: PropTypes.string,
-		images: PropTypes.arrayOf(PropTypes.string),
-	}).isRequired,
-};
-
-// ProjectCard Component
-const ProjectCard = ({ project }) => {
-	const [isHovered, setIsHovered] = React.useState(false);
-	const [isModalOpen, setIsModalOpen] = React.useState(false);
-
-	return (
-		<>
-			<div
-				className="relative cursor-pointer overflow-hidden max-w-[350px] w-full rounded-lg h-[300px] shadow-md flex flex-col"
-				onMouseEnter={() => setIsHovered(true)}
-				onMouseLeave={() => setIsHovered(false)}
-				onClick={() => setIsModalOpen(true)}
-			>
-				<img src={project.image} alt={project.name} className="w-full h-[80%] object-cover" />
-				<h3 className="text-center my-4 flex-shrink-0 h-[20%] text-brand font-semibold">
-					{project.name}
-				</h3>
-				{isHovered && (
-					<div className="absolute bottom-0 bg-black/70 text-white w-full text-center p-2.5 h-full flex flex-col items-center justify-evenly">
-						<p>{project.description}</p>
-						<p>
-							<strong>Languages Used:</strong> {project.language}
-						</p>
-					</div>
-				)}
-			</div>
-			<Modal
-				isOpen={isModalOpen}
-				onClose={() => setIsModalOpen(false)}
-				project={project}
-			/>
-		</>
-	);
-};
-
-ProjectCard.propTypes = {
-	project: PropTypes.shape({
-		name: PropTypes.string.isRequired,
-		image: PropTypes.string.isRequired,
-		description: PropTypes.string.isRequired,
-		details: PropTypes.string.isRequired,
-		language: PropTypes.string.isRequired,
-		github: PropTypes.string.isRequired,
-		live: PropTypes.string,
-	}).isRequired,
-};
-
-// Project Component
-const Project = () => {
-	const projects = [
-		{
-			name: "Hesapro",
-			image: hesapro4,
-			description:
-				"Hesapro is a platform where users can purchase gaming accounts for Fortnite, Stream, Valorant, and League of Legends. It features filters to help users specify the type of account they are looking for, with available accounts listed for sale.",
-			details:
-				"Hesapro is an online marketplace dedicated to providing gamers with access to accounts for popular games like Fortnite, Stream, Valorant, and League of Legends. The platform features a variety of filters that allow users to refine their search based on specific criteria such as account rank, achievements, or items included. Users can browse through detailed listings to find accounts that match their needs and make purchases directly on the platform. The application is powered by a backend API developed using Laravel, which ensures robust and secure handling of data and transactions. This integration allows for real-time updates and smooth interactions between users and the platform, enhancing the overall user experience.",
-			language: "React Js (API integration)",
-			github: "",
-			live: "https://hesapro-project.vercel.app/",
-			images: [hesapro, hesapro1, hesapro2, hesapro3],
-		},
-		{
-			name: "MultiCurrency Hub",
-			image: fintech,
-			description:
-				"MultiCurrency Hub is a fintech demo that displays account balances in Naira, Dollar, and Euro. It uses APIs to identify network providers based on phone numbers, offers live Dollar-to-Naira currency conversion, and features a Nigeria-only money transfer service.",
-			details:
-				"MultiCurrency Hub is a fintech demo platform featuring multi-currency account balances in Naira, Dollar, and Euro. The platform integrates APIs to identify network providers globally based on phone number inputs and allows real-time currency conversion from Dollar to Naira. Additionally, it provides a money transfer service exclusive to Nigeria, where users input their account number, select a bank from a fetched list of Nigerian banks, and have the account holder's name automatically retrieved.",
-			language: "React Js (API integration)",
-			github: "",
-			live: "https://multi-currency-hub.vercel.app/",
-			images: [fintech1, fintech2, fintech3, fintech4],
-		},
-		{
-			name: "Weather App",
-			image: weather,
-			description:
-				"The Weather App is a user-friendly application that provides real-time weather updates using data from a weather API. Users can quickly check current conditions, including temperature, humidity, wind speed, and general weather conditions for any location.",
-			details:
-				"The Weather App delivers current weather information, including temperature, humidity, and wind speed. It also displays general weather conditions such as clear skies, clouds, or rain. Users can search for weather updates for any location. The app integrates with a weather API to ensure the data is accurate and up-to-date.",
-			language: "React Js (API integration)",
-			github: "https://github.com/kingdamie/Weather_App",
-			live: "https://weather-app-tawny-rho.vercel.app/",
-			images: [weather, weather1],
-		},
-		{
-			name: "Language Translator",
-			image: translatorShowcase,
-			description:
-				"A web application that enables users to translate text between different languages. It features text-to-speech and copy-to-clipboard features.",
-			details:
-				"This dynamic web application facilitates language translation by providing two text areas: one for editable input and one for displaying translations. Users can select source and target languages from dropdown menus, with defaults set to English and Hindi. A Translate text button sends a request to the MyMemory API to handle translations.",
-			language: "HTML, CSS, JavaScript (API integration)",
-			github: "https://github.com/kingdamie/Language-Translator",
-			live: "https://king-lang-translator.onrender.com",
-			images: [translatorWorking],
-		},
-		{
-			name: "Themed Calculator",
-			image: theme,
-			description:
-				"A themed calculator that allows users to perform basic arithmetic operations with the ability to switch between multiple themes for a personalized user experience.",
-			details:
-				"This themed calculator is a web-based application built with React and Node.js. It provides a user-friendly interface for basic arithmetic operations. The calculator features three different themes that users can switch between, with each theme changing the calculator's background color, button styles, and overall visual appearance.",
-			language: "HTML, CSS, JavaScript",
-			github: "https://github.com/kingdamie/themed-calculator",
-			live: "",
-			images: [theme, theme1, theme2],
-		},
-		{
-			name: "Space Tourism Website",
-			image: space0,
-			description:
-				"'Space Tourism Website' is a comprehensive web application that offers users an immersive experience exploring various destinations in our solar system.",
-			details:
-				"Destination: Explore the Moon, Mars, Europa, and Titan with detailed descriptions, travel distances, and estimated times. Meet Your Crew: Meet the team who will accompany you on your journey. Technology: Learn about the space capsule's design for safe Earth reentry.",
-			language: "HTML, CSS, JavaScript",
-			github: "https://github.com/kingdamie/space-tourism-website",
-			live: "https://kingdamie21space.onrender.com/",
-			images: [space, space1, space2, space3],
-		},
-	];
-
-	return (
-		<>
-			<h2 className="text-center my-4 text-[26px] text-brand font-bold">
-				My Projects
-			</h2>
-			<div className="flex items-center justify-center gap-4 flex-wrap">
-				{projects.map((project, index) => (
-					<ProjectCard key={index} project={project} />
-				))}
-			</div>
-		</>
 	);
 };
 

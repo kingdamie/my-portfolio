@@ -15,9 +15,9 @@ import { IoMdCodeWorking } from "react-icons/io";
 const Footer = () => {
 	return (
 		<footer className="bg-black text-brand-light py-8">
-			<div className="flex justify-between max-w-[1200px] mx-auto flex-wrap">
+			<div className="page flex flex-wrap justify-between gap-x-12">
 				{/* About Section */}
-				<div className="flex-1 p-4 flex flex-col items-start min-w-full md:min-w-0">
+				<div className="flex-1 py-4 flex flex-col items-start min-w-full md:min-w-0">
 					<h3 className="mb-4 text-2xl font-bold">About</h3>
 					<p className="text-[#aaa] my-2">
 						I&apos;m Olaniyan Damilare Ridwan, a software engineer building web
@@ -55,7 +55,7 @@ const Footer = () => {
 				</div>
 
 				{/* Links Section */}
-				<div className="flex-1 p-4 text-left md:text-center min-w-full md:min-w-0">
+				<div className="flex-1 py-4 text-left min-w-full md:min-w-0">
 					<h3 className="mb-4 text-2xl font-bold">Links</h3>
 					<ul className="list-none p-0">
 						{[
@@ -68,7 +68,7 @@ const Footer = () => {
 							<li key={label} className="my-2">
 								<a
 									href={href}
-									className="text-[#aaa] no-underline flex items-center gap-4 justify-start md:justify-center hover:text-accent transition-colors duration-300"
+									className="text-[#aaa] no-underline flex items-center gap-4 justify-start hover:text-accent transition-colors duration-300"
 								>
 									{icon} {label}
 								</a>
@@ -78,7 +78,7 @@ const Footer = () => {
 				</div>
 
 				{/* Contact Section */}
-				<div className="flex-1 p-4 min-w-full md:min-w-0">
+				<div className="flex-1 py-4 min-w-full md:min-w-0">
 					<h3 className="mb-4 text-2xl font-bold">Have a Question?</h3>
 					<p className="flex items-center gap-4 text-[#aaa] my-2">
 						<FaMapMarkerAlt /> Ibadan, Nigeria (open to remote)
