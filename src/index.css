@@ -7,6 +7,18 @@
 }
 
 
+/* One page column for every section, so headings, content and the
+   header logo share the same left edge. */
+@utility page {
+	width: 100%;
+	max-width: 1200px;
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+	@media (width >= 48rem) {
+		padding-inline: 2rem;
+	}
+}
+
 @layer base {
 	body {
 		font-family: "Poppins", sans-serif;

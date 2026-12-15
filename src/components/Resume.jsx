@@ -32,34 +32,39 @@ export const Resume = () => {
 	};
 
 	return (
-		<div className="flex flex-col md:flex-row">
+		<div className="page flex flex-col md:flex-row md:gap-12">
 			{/* Side Nav */}
-			<div className="md:sticky md:top-[10vh] bg-white p-2.5 border-b md:border-b-0 md:border-r border-gray-200 w-full md:w-[250px] md:h-[calc(100vh-10vh)] overflow-x-auto md:overflow-y-auto flex md:flex-col flex-row items-center justify-center shadow-md">
+			<nav
+				aria-label="Resume sections"
+				className="flex shrink-0 flex-row gap-6 overflow-x-auto border-b border-stone-200 py-4 md:sticky md:top-[calc(10vh+3rem)] md:w-[160px] md:flex-col md:gap-1 md:self-start md:border-b-0 md:border-l md:py-0"
+			>
 				{["education", "experience", "skill"].map((sec) => (
 					<a
 						key={sec}
 						href={`#${sec}`}
-						className={`block px-2.5 py-2.5 no-underline font-bold capitalize transition-colors duration-200 ${
-							activeSection === sec ? "text-brand-light" : "text-[#333]"
+						className={`-ml-px block whitespace-nowrap py-1.5 font-semibold capitalize transition-colors duration-200 md:border-l-2 md:pl-4 ${
+							activeSection === sec
+								? "border-brand text-brand"
+								: "border-transparent text-stone-500 hover:text-stone-900"
 						}`}
 						onClick={() => scrollToSection(sec)}
 					>
 						{sec.charAt(0).toUpperCase() + sec.slice(1)}
 					</a>
 				))}
-			</div>
+			</nav>
 
 			{/* Resume content */}
-			<div className="flex-1 p-5 overflow-y-auto resume-content">
-				<section id="education" className="py-16 px-5 border-b border-gray-200">
+			<div className="min-w-0 flex-1 resume-content">
+				<section id="education" className="py-12 md:pt-0 border-b border-stone-200">
 					<h2 className="text-brand mb-6 font-bold text-xl">Education</h2>
 					<Education />
 				</section>
-				<section id="experience" className="py-16 px-5 border-b border-gray-200">
+				<section id="experience" className="py-12 border-b border-stone-200">
 					<h2 className="text-brand mb-6 font-bold text-xl">Experience</h2>
 					<Experience />
 				</section>
-				<section id="skill" className="py-16 px-5">
+				<section id="skill" className="pt-12">
 					<h2 className="text-brand mb-6 font-bold text-xl">Skill</h2>
 					<Skills />
 				</section>

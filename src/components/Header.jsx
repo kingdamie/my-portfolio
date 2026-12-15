@@ -63,7 +63,7 @@ export const Header = () => {
 
 	return (
 		<header className="sticky top-0 z-[1000] bg-white shadow-md w-full">
-			<div className="max-w-7xl mx-auto flex justify-between px-8 md:px-12 h-auto md:h-[10vh] flex-col md:flex-row py-3 md:py-0 items-start md:items-center w-full">
+			<div className="page flex justify-between h-auto md:h-[10vh] flex-col md:flex-row py-3 md:py-0 items-start md:items-center w-full">
 				{/* Logo */}
 				<div className="font-bold text-[22px] relative flex-[4] flex items-center justify-between w-full md:w-auto mb-0">
 					<div className="relative">
@@ -86,7 +86,7 @@ export const Header = () => {
 				<nav
 					ref={navRef}
 					className={`${isMobileMenuOpen ? "flex" : "hidden"
-						} md:flex flex-col md:flex-row items-start md:items-center justify-between w-full md:w-auto gap-3 md:gap-0 md:flex-[8] md:mr-8 pt-3 md:pt-0 pb-2 md:pb-0`}
+						} md:flex flex-col md:flex-row items-start md:items-center justify-between w-full md:w-auto gap-3 md:gap-0 md:flex-[8] md:max-w-[640px] pt-3 md:pt-0 pb-2 md:pb-0`}
 				>
 					{["home", "about", "resume", "services", "projects", "contact"].map(
 						(link) => (

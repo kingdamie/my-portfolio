@@ -15,21 +15,42 @@ const About = () => {
 		return () => clearInterval(interval); // Cleanup on unmount
 	}, []);
 
+	const facts = [
+		["Name", "Olaniyan Damilare Ridwan"],
+		["Email", <a key="e" href="mailto:damyridwan@gmail.com" className="hover:text-brand">damyridwan@gmail.com</a>],
+		["Phone", <a key="p" href="tel:+2347033149596" className="hover:text-brand">+234 703 314 9596</a>],
+		["Location", "Ibadan, Nigeria (open to remote)"],
+		[
+			"LinkedIn",
+			<a
+				key="l"
+				href="https://www.linkedin.com/in/damilare-olaniyan-a41886271"
+				target="_blank"
+				rel="noopener noreferrer"
+				className="hover:text-brand"
+			>
+				damilare-olaniyan
+			</a>,
+		],
+		["Interests", "Coding, problem-solving, AI and machine learning"],
+		["Hobbies", "Exploring new programming languages, playing chess"],
+	];
+
 	return (
-		<div className="flex items-start justify-center flex-col-reverse md:flex-row mt-8 md:mt-0">
+		<div className="page grid items-start gap-12 md:grid-cols-12 md:gap-16">
 			{/* Profile image */}
-			<div className="w-full md:w-1/2 flex justify-end">
+			<div className="md:col-span-5">
 				<img
 					src={images[currentImage]}
-					alt="king"
-					className="w-full md:w-[70%] h-full object-cover transition-all duration-700"
+					alt="Olaniyan Damilare"
+					className="aspect-[4/5] w-full rounded-lg object-cover object-top transition-all duration-700"
 				/>
 			</div>
 
 			{/* About text */}
-			<div className="w-full md:w-1/2 px-4 md:px-4">
-				<h1 className="text-[26px] my-4 text-brand font-bold">About me</h1>
-				<p className="text-gray-500 text-base w-full md:w-[90%]">
+			<div className="md:col-span-7">
+				<h2 className="text-[38px] font-bold leading-tight text-brand">About me</h2>
+				<p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-stone-600">
 					Software engineer with 2+ years shipping production React, Next.js
 					and React Native apps for 6 clients in fintech, hospitality and
 					compliance, now building Python/Django backend services at AFEX. I
@@ -37,30 +58,14 @@ const About = () => {
 					behind them.
 				</p>
 
-				<div className="grid mt-4 mb-4 gap-y-4" style={{ gridTemplateColumns: "auto 1fr" }}>
-					<label className="font-bold text-brand">Name:</label>
-					<span className="ml-4 w-[90%]">Olaniyan Damilare Ridwan</span>
-					<label className="font-bold text-brand">Email:</label>
-					<span className="ml-4 w-[90%]">damyridwan@gmail.com</span>
-					<label className="font-bold text-brand">Phone:</label>
-					<span className="ml-4 w-[90%]">+234 703 314 9596</span>
-					<label className="font-bold text-brand">Location:</label>
-					<span className="ml-4 w-[90%]">Ibadan, Nigeria (open to remote)</span>
-					<label className="font-bold text-brand">LinkedIn:</label>
-					<a
-						href="https://www.linkedin.com/in/damilare-olaniyan-a41886271"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="ml-4 w-[90%] text-brand-light hover:text-black"
-					>
-						damilare-olaniyan
-					</a>
-					<label className="font-bold text-brand">Interests:</label>
-					<span className="ml-4 w-[90%]">Coding, Problem-Solving, AI and Machine Learning.</span>
-					<label className="font-bold text-brand">Hobbies:</label>
-					<span className="ml-4 w-[90%]">Exploring new programming languages, playing chess.</span>
-				</div>
-
+				<dl className="mt-8 grid grid-cols-[max-content_1fr] gap-x-8 gap-y-3 border-t border-stone-200 pt-6 text-[15px]">
+					{facts.map(([label, value]) => (
+						<div key={label} className="contents">
+							<dt className="text-stone-500">{label}</dt>
+							<dd className="text-stone-800">{value}</dd>
+						</div>
+					))}
+				</dl>
 
 				<DownloadButton />
 			</div>
