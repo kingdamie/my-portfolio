@@ -1,82 +1,62 @@
 import {
 	FaCode,
 	FaMobileAlt,
-	FaPaintBrush,
 	FaServer,
-	FaCogs,
 	FaTachometerAlt,
-	FaEdit,
-	FaSitemap,
+	FaPlug,
 	FaGlobe,
-	FaBug,
-	FaChartLine,
+	FaEnvelopeOpenText,
+	FaBolt,
 } from "react-icons/fa";
 
 const services = [
 	{
 		icon: <FaCode />,
-		title: "Front-End Web Development",
+		title: "Web App Development",
 		description:
-			"Creating responsive, mobile-friendly websites using HTML, CSS, and JavaScript.",
-	},
-	{
-		icon: <FaMobileAlt />,
-		title: "Single-Page Applications (SPAs)",
-		description: "Building dynamic, fast, and interactive SPAs using React.",
-	},
-	{
-		icon: <FaPaintBrush />,
-		title: "UI/UX Design Implementation",
-		description:
-			"Transforming UI/UX designs into fully functioning web interfaces.",
-	},
-	{
-		icon: <FaServer />,
-		title: "API Integration",
-		description:
-			"Integrating third-party APIs to fetch and display dynamic data (REST APIs, GraphQL).",
-	},
-	{
-		icon: <FaCogs />,
-		title: "Custom Component Development",
-		description:
-			"Creating reusable and optimized React components tailored to your clients' needs.",
+			"Production web apps in React and Next.js with TypeScript and Tailwind CSS, from design to deployment.",
 	},
 	{
 		icon: <FaTachometerAlt />,
-		title: "Performance Optimization",
+		title: "Admin Dashboards",
 		description:
-			"Speeding up website load times and improving performance metrics.",
+			"Dashboards with search, filters and role-based access for running users, transactions and metrics.",
 	},
 	{
-		icon: <FaEdit />,
-		title: "Code Refactoring & Optimization",
+		icon: <FaMobileAlt />,
+		title: "Mobile Apps",
 		description:
-			"Enhancing and cleaning up existing codebases to improve maintainability and performance.",
+			"Cross-platform iOS and Android apps in React Native and Expo, including booking and payment flows.",
 	},
 	{
-		icon: <FaSitemap />,
-		title: "State Management",
+		icon: <FaServer />,
+		title: "Backend & REST APIs",
 		description:
-			"Handling complex state in larger applications using Redux or Context API.",
+			"REST APIs and backend services in Python, Django and Django REST Framework, with token authentication.",
+	},
+	{
+		icon: <FaPlug />,
+		title: "Payment & API Integration",
+		description:
+			"Integrating payment, accounting and other third-party APIs into web, mobile and backend apps.",
 	},
 	{
 		icon: <FaGlobe />,
-		title: "SEO-Friendly Development",
+		title: "SEO Landing Pages",
 		description:
-			"Developing websites optimized for search engine visibility (SEO).",
+			"Fast, search-friendly landing and content pages built in Next.js.",
 	},
 	{
-		icon: <FaBug />,
-		title: "Testing and Debugging",
+		icon: <FaEnvelopeOpenText />,
+		title: "Transactional Emails",
 		description:
-			"Writing unit tests and debugging web applications to fix issues.",
+			"Hand-coded email templates that render responsively across major email clients.",
 	},
 	{
-		icon: <FaChartLine />,
-		title: "Web Animations",
+		icon: <FaBolt />,
+		title: "Performance & Debugging",
 		description:
-			"Adding subtle animations and transitions using CSS and JavaScript.",
+			"Speeding up slow apps and fixing build, state and API integration issues.",
 	},
 ];
 

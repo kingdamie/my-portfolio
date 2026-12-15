@@ -1,5 +1,6 @@
 import {
-	FaTwitter,
+	FaLinkedin,
+	FaGithub,
 	FaInstagram,
 	FaMapMarkerAlt,
 	FaPhoneAlt,
@@ -19,20 +20,28 @@ const Footer = () => {
 				<div className="flex-1 p-4 flex flex-col items-start min-w-full md:min-w-0">
 					<h3 className="mb-4 text-2xl font-bold">About</h3>
 					<p className="text-[#aaa] my-2">
-						I&apos;m Olaniyan Damilare Ridwan, a dedicated software developer with a
-						solid foundation in web development and growing expertise in machine
-						learning. My passion for technology stems from a deep curiosity
-						about the digital world, driving me to create seamless user
-						experiences and continuously improve my skills.
+						I&apos;m Olaniyan Damilare Ridwan, a software engineer building web
+						apps, admin dashboards, mobile apps and the APIs behind them with
+						React, Next.js, React Native and Django.
 					</p>
 					<div className="mt-2">
 						<a
-							href="#"
+							href="https://www.linkedin.com/in/damilare-olaniyan-a41886271"
 							target="_blank"
 							rel="noopener noreferrer"
+							aria-label="LinkedIn"
 							className="text-[#aaa] mr-4 text-2xl hover:text-accent transition-colors duration-300"
 						>
-							<FaTwitter />
+							<FaLinkedin />
+						</a>
+						<a
+							href="https://github.com/kingdamie"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="GitHub"
+							className="text-[#aaa] mr-4 text-2xl hover:text-accent transition-colors duration-300"
+						>
+							<FaGithub />
 						</a>
 						<a
 							href="https://www.instagram.com/king_damie/"
@@ -72,14 +81,14 @@ const Footer = () => {
 				<div className="flex-1 p-4 min-w-full md:min-w-0">
 					<h3 className="mb-4 text-2xl font-bold">Have a Question?</h3>
 					<p className="flex items-center gap-4 text-[#aaa] my-2">
-						<FaMapMarkerAlt /> Oyo state, Nigeria
+						<FaMapMarkerAlt /> Ibadan, Nigeria (open to remote)
 					</p>
 					<p className="flex items-center gap-4 my-2">
 						<a
 							href="tel:+2347033149596"
 							className="text-[#aaa] no-underline flex items-center gap-4 hover:text-accent transition-colors duration-300"
 						>
-							<FaPhoneAlt /> +234703 314 9596
+							<FaPhoneAlt /> +234 703 314 9596
 						</a>
 					</p>
 					<p className="flex items-center gap-4 my-2">

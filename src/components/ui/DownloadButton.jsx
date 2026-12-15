@@ -9,8 +9,8 @@ export default function DownloadButton() {
         setTimeout(() => {
             setIsDownloading(false);
             const link = document.createElement("a");
-            link.href = "/your-cv.pdf"; // replace with your actual CV file path
-            link.download = "Damilare_CV.pdf";
+            link.href = "/Olaniyan_Damilare_CV.pdf";
+            link.download = "Olaniyan_Damilare_CV.pdf";
             link.click();
         }, 2000);
     };

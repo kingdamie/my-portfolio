@@ -1,4 +1,4 @@
-import { FaPhoneAlt, FaEnvelope, FaGithub } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 
 const Contact = () => {
 	return (
@@ -19,7 +19,7 @@ const Contact = () => {
 						href="tel:+2347033149596"
 						className="text-lg text-brand-light no-underline transition-colors duration-300 hover:text-black"
 					>
-						+234703 314 9596
+						+234 703 314 9596
 					</a>
 				</div>
 
@@ -50,6 +50,22 @@ const Contact = () => {
 						className="text-lg text-brand-light no-underline transition-colors duration-300 hover:text-black"
 					>
 						kingdamie
+					</a>
+				</div>
+
+				{/* LinkedIn Profile */}
+				<div className="flex items-center gap-3 flex-col shadow-md p-6 rounded-[10px] w-[300px]">
+					<div className="text-white bg-brand-light text-2xl rounded-full w-[70px] h-[70px] flex items-center justify-center">
+						<FaLinkedin />
+					</div>
+					<h3 className="font-semibold">LinkedIn</h3>
+					<a
+						href="https://www.linkedin.com/in/damilare-olaniyan-a41886271"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="text-lg text-brand-light no-underline transition-colors duration-300 hover:text-black"
+					>
+						damilare-olaniyan
 					</a>
 				</div>
 			</div>

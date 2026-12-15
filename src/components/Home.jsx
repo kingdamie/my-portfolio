@@ -13,7 +13,7 @@ export const Home = () => {
 				I&rsquo;m a{" "}
 				<span className="text-brand font-semibold">
 					<TypingEffect
-						text={["Software Developer"]}
+						text={["Software Engineer", "Frontend Developer", "Mobile Developer", "Backend Developer"]}
 						speed={100}
 						eraseDelay={1000}
 						typingDelay={500}
